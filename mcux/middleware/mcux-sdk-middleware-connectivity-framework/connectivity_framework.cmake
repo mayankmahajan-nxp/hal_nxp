@@ -35,6 +35,32 @@ if(CONFIG_SOC_SERIES_RW6XX)
     endif()
 endif()
 
+if(CONFIG_SOC_SERIES_KW45X)
+    target_sources(${MCUX_SDK_PROJECT_NAME} PRIVATE
+        ${CMAKE_CURRENT_LIST_DIR}/platform/wireless_mcu/fwk_platform.c
+        ${CMAKE_CURRENT_LIST_DIR}/platform/wireless_mcu/fwk_platform_ics.c
+        ${CMAKE_CURRENT_LIST_DIR}/platform/wireless_mcu/fwk_platform_ot.c
+        ${CMAKE_CURRENT_LIST_DIR}/platform/wireless_mcu/fwk_platform_ble.c
+    )
+
+    if(CONFIG_SOC_KW45B41Z83)
+        set(platform "kw45_k32w1_mcxw71")
+    endif()
+
+    zephyr_include_directories(
+        ${CMAKE_CURRENT_LIST_DIR}/Common
+        ${CMAKE_CURRENT_LIST_DIR}/platform/wireless_mcu
+        ${CMAKE_CURRENT_LIST_DIR}/platform/${platform}
+        ${CMAKE_CURRENT_LIST_DIR}/platform/${platform}/configs
+    )
+
+    if(DEFINED CONFIG_SOC_SDKNG_UNSUPPORTED)
+        include(set_component_osa)
+        set(CONFIG_USE_component_osa_zephyr true)
+    endif()
+
+endif()
+
 if(CONFIG_SOC_SERIES_MCXW7XX)
     target_sources(${MCUX_SDK_PROJECT_NAME} PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}/platform/wireless_mcu/fwk_platform.c
