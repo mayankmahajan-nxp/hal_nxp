@@ -35,7 +35,7 @@ if(CONFIG_SOC_SERIES_RW6XX)
     endif()
 endif()
 
-if(CONFIG_SOC_SERIES_KW45X)
+if(CONFIG_SOC_SERIES_KW45X OR CONFIG_SOC_SERIES_KINETIS_KW45)
     target_sources(${MCUX_SDK_PROJECT_NAME} PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}/platform/wireless_mcu/fwk_platform.c
         ${CMAKE_CURRENT_LIST_DIR}/platform/wireless_mcu/fwk_platform_ics.c
@@ -54,11 +54,10 @@ if(CONFIG_SOC_SERIES_KW45X)
         ${CMAKE_CURRENT_LIST_DIR}/platform/${platform}/configs
     )
 
-    if(DEFINED CONFIG_SOC_SDKNG_UNSUPPORTED)
-        include(set_component_osa)
-        set(CONFIG_USE_component_osa_zephyr true)
-    endif()
-
+    # if(DEFINED CONFIG_SOC_SDKNG_UNSUPPORTED)
+    # include(set_component_osa)
+    set(CONFIG_USE_component_osa_zephyr true)
+    # endif()
 endif()
 
 if(CONFIG_SOC_SERIES_MCXW7XX)
